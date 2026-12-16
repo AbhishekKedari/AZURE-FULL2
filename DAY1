@@ -1,0 +1,96 @@
+
+# Azure Administration – Notes
+
+## 1. Azure Portal
+- Azure Portal is a web-based GUI (Graphical User Interface).
+- Used to create, manage and delete Azure resources.
+- Website: https://portal.azure.com
+
+Examples: Virtual Machines, Storage Accounts, Resource Groups and Virtual Networks.
+
+## 2. Azure Cloud Shell
+- Azure Cloud Shell is a browser-based terminal.
+- Used to execute Azure commands.
+- No need to install CLI or PowerShell locally.
+- Supports two environments:
+
+Bash: Linux-based shell.
+PowerShell: Microsoft's command-line shell.
+
+## 3. Installing and Using Azure PowerShell
+
+Install Azure PowerShell:
+Install-Module -Name Az -Repository PSGallery -Force
+
+Login to Azure:
+Connect-AzAccount
+
+Create Resource Group:
+New-AzResourceGroup -Name "myrg001" -Location "CentralIndia"
+
+List Resource Groups:
+Get-AzResourceGroup
+
+Delete Resource Group:
+Remove-AzResourceGroup -Name "myrg001"
+
+## 4. Using Azure CLI
+
+- Azure CLI is a command-line tool used to manage Azure resources.
+- Uses az commands.
+- Can be used in PowerShell, CMD and Cloud Shell.
+
+Login to Azure:
+az login
+
+Check Azure Account:
+az account show
+
+Create Resource Group:
+az group create --name myrg001 --location centralindia
+
+List Resource Groups:
+az group list --output table
+
+Delete Resource Group:
+az group delete --name myrg001
+
+## 5. Difference Between Azure CLI and PowerShell
+
+Azure CLI:
+- Uses az commands.
+- Login: az login
+- Create RG: az group create
+- List RG: az group list
+- Delete RG: az group delete
+
+Azure PowerShell:
+- Uses PowerShell cmdlets.
+- Login: Connect-AzAccount
+- Create RG: New-AzResourceGroup
+- List RG: Get-AzResourceGroup
+- Delete RG: Remove-AzResourceGroup
+
+## 6. Important Definitions
+
+Azure Portal: Graphical interface to manage Azure.
+
+Cloud Shell: Browser-based terminal.
+
+Azure CLI: Manage Azure using az commands.
+
+Azure PowerShell: Manage Azure using PowerShell cmdlets.
+
+Resource Group: A container that holds related Azure resources.
+
+Region: Geographical location where Azure resources are deployed.
+
+## Remember
+
+Azure Portal = GUI
+
+Azure Cloud Shell = Online Terminal
+
+Azure CLI = az commands
+
+Azure PowerShell = PowerShell cmdlets
