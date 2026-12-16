@@ -1,0 +1,161 @@
+## Day 2 full ##
+
+# 1. Understanding Azure Resource Manager (ARM)
+
+- ARM stands for Azure Resource Manager.
+- It is the management layer of Azure.
+- It is used to create, update and delete Azure resources.
+- It acts as a bridge between users and Azure resources.
+- We can manage resources using Azure Portal, CLI, PowerShell and ARM Templates.
+
+Example:
+When we create a Virtual Machine using Azure Portal or CLI, ARM handles the deployment.
+
+# 2. ARM Template Basics and Structure (JSON)
+
+- ARM Template is a JSON file.
+- It is used to define Azure resources that we want to create.
+- It helps automate resource deployment.
+- Instead of creating resources manually, we define them in a JSON template.
+
+Main sections of an ARM Template:
+
+1. $schema
+   Defines the ARM template schema.
+
+2. contentVersion
+   Defines the template version.
+
+3. parameters
+   Accepts input values from the user.
+
+4. variables
+   Stores reusable values.
+
+5. resources
+   Defines which Azure resources to create.
+
+6. outputs
+   Displays information after deployment.
+
+Example ARM Template:
+
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+
+    "parameters": {
+        "storageAccountName": {
+            "type": "string"
+        }
+    },
+
+    "variables": {
+        "storageAccountType": "Standard_LRS"
+    },
+
+    "resources": [
+        {
+            "name": "[parameters('storageAccountName')]",
+            "type": "Microsoft.Storage/storageAccounts",
+            "apiVersion": "2023-01-01",
+            "location": "[resourceGroup().location]",
+            "kind": "StorageV2",
+            "sku": {
+                "name": "[variables('storageAccountType')]"
+            },
+            "properties": {}
+        }
+    ],
+
+    "outputs": {}
+}
+
+# 3. Deploying and Managing Resources with ARM Templates
+
+Deployment means applying an ARM Template to Azure to create or update resources.
+
+Steps:
+
+1. Create a Resource Group.
+2. Create an ARM JSON template.
+3. Define parameters, variables and resources.
+4. Open PowerShell or Azure CLI.
+5. Deploy the ARM template.
+6. Verify the created resource in Azure Portal.
+
+Create Resource Group:
+
+az group create --name myrg001 --location centralindia
+
+Deploy ARM Template:
+
+az deployment group create --resource-group myrg001 --template-file storage-account.json
+
+Pass user input directly:
+
+az deployment group create --resource-group myrg001 --template-file storage-account.json --parameters storageAccountName=mystorageaccount123
+
+Note:
+If a required parameter has no default value, Azure CLI can prompt for its value when you omit --parameters.
+
+# 4. Comparing ARM Templates, CLI and PowerShell
+
+ARM Templates:
+- Uses JSON files.
+- Defines infrastructure as code.
+- Used to automate resource deployment.
+- Useful for repeatable deployments.
+
+Azure CLI:
+- Uses az commands.
+- Used to manage Azure resources through a terminal.
+- Supports Windows, Linux and macOS.
+
+Azure PowerShell:
+- Uses PowerShell cmdlets.
+- Used to manage and automate Azure resources.
+- Commonly used by PowerShell administrators.
+
+# 5. Difference Between ARM, CLI and PowerShell
+
+ARM Template:
+- Format: JSON
+- Example: storage-account.json
+- Purpose: Define resources and configuration.
+
+Azure CLI:
+- Command: az
+- Example: az group create
+- Purpose: Create and manage resources using commands.
+
+Azure PowerShell:
+- Command: New-Az
+- Example: New-AzResourceGroup
+- Purpose: Create and manage resources using PowerShell.
+
+# 6. Important ARM Functions
+
+parameters('name')
+Gets a value supplied by the user.
+
+variables('name')
+Gets a value from the variables section.
+
+resourceGroup().location
+Gets the Resource Group location.
+
+resourceGroup().name
+Gets the Resource Group name.
+
+# 7. Important Points to Remember
+
+- ARM = Azure Resource Manager.
+- ARM Template = JSON file.
+- Parameters = User input.
+- Variables = Reusable values.
+- Resources = Azure services to create.
+- Outputs = Deployment results.
+- Deployment = Applying the template to Azure.
+- CLI = Uses az commands.
+- PowerShell = Uses PowerShell cmdlets.
