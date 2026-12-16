@@ -1,0 +1,42 @@
+{
+    "$schema" : "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+    "contentVersion" : "1.0.0.0",
+    "parameters" : {
+        "storageAccountName" : {
+            "type" : "string",
+            "metadata" : {
+                "description" : "The name of the storage account to create."
+            }
+        }
+
+
+    },
+    "variables" : {
+        "storageAccountType" : "Standard_LRS"
+    },
+
+    "resources" : [
+        {
+            "name" : "[parameters('storageAccountName')]",
+            "type" : "Microsoft.Storage/storageAccounts",
+            "apiVersion" : "2023-01-01",
+            "location" : "[resourceGroup().location]",
+            "kind" : "StorageV2",
+            "properties" : {
+                "accountType" : "[variables('storageAccountType')]"
+
+            },
+            "sku" : {
+
+                "name" : "[variables('storageAccountType')]"
+            }
+        }
+    ],
+
+    "outputs" :{}
+
+  ### vs code terminal coommands ###
+az group create --name myrg001 --location centralindia
+az deployment group create --resource-group <resource group name> --template-file <file name>.json    
+
+}
