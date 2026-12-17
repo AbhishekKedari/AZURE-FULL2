@@ -130,12 +130,41 @@ Generate SSH key if you don't already have one:
 ssh-keygen -t rsa -b 4096
 
 
-1.Get your public key:
-$publicKey = (Get-Content "$env:USERPROFILE\.ssh\id_rsa.pub" -Raw).Trim()
+Get your public key:
+Get-Content ~/.ssh/id_rsa.pub
 
+Step 3. Create VNet
+az network vnet create `
+  --resource-group myrg002 `
+  --name myVNet `
+  --location centralindia `
+  --address-prefix 10.0.0.0/16
+
+Step 4. Create Subnet
+az network vnet subnet create `
+  --resource-group myrg002 `
+  --vnet-name myVNet `
+  --name mySubnet `
+  --address-prefix 10.0.1.0/24
+
+Step 5. Create NIC
+az network nic create `
+  --resource-group myrg002 `
+  --name myNIC `
+  --vnet-name myVNet `
+  --subnet mySubnet
+
+Step 6. Get NIC Resource ID
+az network nic show `
+  --resource-group myrg002 `
+  --name myNIC `
+  --query id `
+  --output tsv
+
+!!!Copy the complete Resource ID.!!!
 
 2. Deploy VM
-az deployment group create --resource-group myrg001 --template-file vm-template.json --parameters sshPublicKey="$publicKey"
+az deployment group create --resource-group myrg002 --template-file storage-account.json
 
 
 3. Check VM
